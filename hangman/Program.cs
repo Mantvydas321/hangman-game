@@ -174,7 +174,10 @@ public class Hangman
                 continue;
             }
             guesses.Add(c);
-            step++;
+            if(!word.Contains(c))
+            {
+                step++;
+            }
 
             return;
         }
