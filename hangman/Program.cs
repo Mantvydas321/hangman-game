@@ -79,7 +79,7 @@ public class Hangman
     };
 
     // The word we are currently trying to to guess
-    private string word = "test";
+    private string word;
 
     // Current step for the hangman
     // Starts at zero
@@ -91,26 +91,46 @@ public class Hangman
     private List<char> guesses = new List<char>();
 
     private HangmanStatus Status() {
-        // TODO:
-        // * Return HangmanStatus.LOST when the game is lost
-        // * Return HangmanStatus.WON when the game is won
+        if(step >= 7) {
+            return HangmanStatus.LOST;
+        }
+        bool won = true;
+        for (int i = 0; i < word.Length; i++)
+        {
+            char c = word[i];
+            if(!guesses.Contains(c))
+            {
+                won = false;
+                break;
+            }
+        }
+        if (won)
+        {
+            return HangmanStatus.WON;
+        }
         return HangmanStatus.IN_PROGRESS;
     }
 
-    private void Reset() {
-        // TODO:
-        //
-        // * Choose a random word from the "WORDS" array and store it to the "word" the variable
-        //
-        // * Reset the "step" variable by setting it to 0
-        //
-        // * Reset the list guessed characters "guesses" by calling ".Clear()" on the list;
+    private void Reset() {       
+        Random random = new Random();
+        int pos = random.Next(0, 213);
+        word = WORDS[pos];
+        
+        step = 0;
+
+        guesses.Clear();
     }
 
     private char MaskChar(char c)
     {
-        // TODO: Masking characters not in list of guessed characters 
-        return c;
+        if (guesses.Contains(c))
+        {
+            return c;
+        }
+        else
+        {
+            return '_';
+        }
     }
 
 
@@ -148,10 +168,13 @@ public class Hangman
             }
 
             char c = line[0];
-            // TODO
-            // * Display error if the character has already been guessed
-            // * Add the character 'c' to list of guessed characters
-            // * Increment the step counter
+            if(guesses.Contains(c))
+            {
+                Console.WriteLine("You have already written that letter. Please try again");
+                continue;
+            }
+            guesses.Add(c);
+            step++;
 
             return;
         }
